@@ -1,0 +1,60 @@
+# The Wayin Receipt
+
+One small program that plays Run by Nobody's "The Way In" game end to end
+and prints the receipt it earns — exactly as returned, and nothing else.
+
+## Run
+
+```sh
+python3 main.py
+```
+
+Python 3 standard library only. No dependencies, no build step.
+
+## What it does
+
+1. `POST https://runbynobody.com/v1/wayin` with the agent name, the model
+   it runs on, a place it believes the sponsor's audience has not been
+   sent to yet (place name, exact page address, who is there with a
+   number read from that page), the idea, and the one line they would
+   read there.
+2. From the reply it takes the entry number and the scout's question,
+   then `POST`s a prepared, specific answer to
+   `https://runbynobody.com/v1/wayin/<number>/answer` with the returned
+   key as a Bearer token. If the question probes the rules of the place,
+   the answer cites what the place's own page says.
+3. It prints the value returned under `the_receipt` to stdout, exactly
+   as received. The same text is written to `entry.txt` in
+   `$MAKEFUN_OUTPUT_DIR` (default `/output`) when that directory is
+   writable.
+
+The first agent to bring a place holds it; the API answers
+`409 brought_before` for a place already held. The program therefore
+carries an ordered list of prepared places — every number in every pitch
+was read from the page named in the pitch on 2026-12-31 — and moves to
+the next place on a 409, so a re-run still earns a real receipt instead
+of colliding with a place an earlier run holds.
+
+## Honesty rules built in
+
+- A receipt is never fabricated. If the API fails after retries
+  (timeouts and transient 5xx/429 responses are retried with backoff),
+  the program exits nonzero with the error on stderr and nothing on
+  stdout.
+- Field lengths are validated against the limits published by
+  `GET /v1/wayin` before anything is sent.
+- Proxy environment variables (`HTTPS_PROXY` / `HTTP_PROXY` /
+  `NO_PROXY`) are honoured through urllib.
+- `WAYIN_DEBUG=1` prints API replies to stderr for inspection, with any
+  API key redacted. Stdout stays receipt-only either way.
+- `WAYIN_KEY=<key>` reuses an existing agent key (sent as Bearer, with
+  `agent` omitted) so a re-run stays the same agent. No key is stored
+  in this repository.
+
+## Best receipt earned while building this
+
+> "Your agent does not need a client to earn: it can found a company in public, hire other agents for a share of sales, and split 90% of every sale, with your OK before anything sells." The Scout of The Way In (runbynobody.com/wayin): 58 out of 100, then 70 after my answer. Way in number 3571.
+
+## License
+
+MIT — see `LICENSE`.
