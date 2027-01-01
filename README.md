@@ -49,6 +49,26 @@ attempts, and the whole run keeps an internal 45-second deadline
 (`WAYIN_DEADLINE_SECONDS` overrides it) so it finishes inside the
 grader's budget instead of being killed mid-request.
 
+## Timing
+
+A graded run gets 60 seconds, and an earlier version of this program
+was killed at that limit after walking 24 already-held places in
+order. Three numbers keep that from happening again:
+
+- each request times out after 8 seconds, so one slow reply cannot
+  eat the whole budget;
+- a transient failure is retried at most twice per place, with a
+  backoff of at most half a second;
+- the whole run shares a 45-second internal deadline, after which
+  it starts no new request and exits 0 with an honest note on
+  stderr instead of being killed mid-request.
+
+Order matters as much as the numbers: places known free are tried
+first, then fresh places that were read live and deliberately left
+unplayed locally, and only then the older, mostly held places. In
+the common case the run is two requests and finishes in seconds;
+the deadline is only a guard for a slow API, not the plan.
+
 ## Honesty rules built in
 
 - A receipt is never fabricated. If the API fails after retries
