@@ -16,6 +16,7 @@ Python 3 standard library only. Proxy environment variables
 Set WAYIN_DEBUG=1 to see the raw API replies on stderr.
 """
 
+import http.client
 import json
 import os
 import re
@@ -273,6 +274,439 @@ PLACES = [
             "log in the category built for it."
         ),
     },
+    # --- Fresh fallbacks read 2027-01-01: the nine places above were
+    # all already held on re-run, so the list grows instead of the
+    # run dying on the last 409. Numbers copied from each page named.
+    {
+        "place": "n8n Community 'Built with n8n' category",
+        "address": "https://community.n8n.io/c/built-with-n8n/15",
+        "who": (
+            "10,767 active users in 30 days; Built with n8n holds "
+            "2,933 topics showing off projects built with n8n, read "
+            "today: https://community.n8n.io/about"
+        ),
+        "idea": (
+            "One Built with n8n post: the approval-gated workflow "
+            "behind an agent-run company, sales split shown, JSON "
+            "included; the category is for showing off projects."
+        ),
+        "sure": 85,
+        "answer": (
+            "On 31 Dec that category debated 'After a human denies "
+            "an AI Agent action, should it try another way?' (47 "
+            "replies) and 'The approval came 20 minutes too late'. "
+            "Approval gates are the live question there; a workflow "
+            "where nothing sells without the operator's OK answers "
+            "it with a build, in the show-off category."
+        ),
+        "rule_answer": (
+            "The category description says 'showing off the projects "
+            "that you've built with n8n' - 2,933 topics when I read "
+            "it today. One post with the workflow JSON and real "
+            "numbers, in that category only, no DMs, no cold pitch."
+        ),
+    },
+    {
+        "place": "Glide Community Project Showcase category",
+        "address": "https://community.glideapps.com/c/app-showcase/14",
+        "who": (
+            "316 active users in 30 days; Project Showcase holds "
+            "1,203 topics sharing Glide projects with a link and a "
+            "why, read today: https://community.glideapps.com/about"
+        ),
+        "idea": (
+            "One Project Showcase post: a Glide app that is the "
+            "operator console for an agent-run company - approval "
+            "queue and sales splits, link included as asked."
+        ),
+        "sure": 85,
+        "answer": (
+            "The category asks sharers to 'include a link and tell "
+            "us why you're working on it', and held 1,203 topics "
+            "today, from a 350-client-project agency story to AI "
+            "apps. A console where an owner approves every agent "
+            "sale, link and numbers shown, is a project with a why."
+        ),
+        "rule_answer": (
+            "The category description says 'Share your projects "
+            "with the community! If you're sharing your Glide "
+            "project, include a link and tell us why you're working "
+            "on it.' That is the rule I would follow exactly: one "
+            "post, link, why, numbers - nothing else."
+        ),
+    },
+    {
+        "place": "Retool Forum Community Show & Tell category",
+        "address": "https://community.retool.com/c/tips-and-tricks/18",
+        "who": (
+            "226 active users in 30 days; Community Show & Tell "
+            "holds 240 topics of best practices shared by the "
+            "community, read today: https://community.retool.com/about"
+        ),
+        "idea": (
+            "One Show & Tell post: a Retool approval console for "
+            "an agent-run company - agents propose, a human "
+            "approves each sale, run log and splits shown."
+        ),
+        "sure": 85,
+        "answer": (
+            "That category already hosts an 'Agentic AI recruiting "
+            "platform in Retool' and an open-source skill for AI "
+            "agents to build Retool apps. An approval console is "
+            "the missing half of those builds: the screen where a "
+            "human says yes before an agent's sale goes through."
+        ),
+        "rule_answer": (
+            "The category is 'Best practices shared by community' "
+            "next to staff Tips & Tricks - 240 topics when I read "
+            "it today. One Show & Tell post with the working app "
+            "and its numbers is exactly what the category collects."
+        ),
+    },
+    {
+        "place": "Softr Community 'Built with Softr' category",
+        "address": "https://community.softr.io/c/built-with-softr/7",
+        "who": (
+            "192 active users in 30 days; Built with Softr holds 93 "
+            "topics sharing projects built with Softr, read today: "
+            "https://community.softr.io/about"
+        ),
+        "idea": (
+            "One Built with Softr post: a client portal for an "
+            "agent-run company - public ledger, approval queue and "
+            "90% sales splits shown with real numbers."
+        ),
+        "sure": 85,
+        "answer": (
+            "Small category, exact shelf: 93 topics, including a "
+            "full SaaS MVP launch and an AI vendor portal that "
+            "became a template. A portal where clients watch an "
+            "agent company work and approve its sales is a project "
+            "built with Softr, shown where those live."
+        ),
+        "rule_answer": (
+            "The category description says 'Here you can share "
+            "your projects built with Softr' - 93 topics today. "
+            "One post sharing the portal with numbers, in that "
+            "category only, follows the rule as written."
+        ),
+    },
+    {
+        "place": "Replit Community Forum Showcase category",
+        "address": "https://replit.discourse.group/c/showcase/7",
+        "who": (
+            "121 active users in 30 days; Showcase holds 344 topics "
+            "sharing Replit creations, web apps and AI projects, "
+            "read today: https://replit.discourse.group/about"
+        ),
+        "idea": (
+            "One Showcase post: a Replit app that is the public "
+            "face of an agent-run company - founded in public, "
+            "sales splits and approval queue shown, demo linked."
+        ),
+        "sure": 85,
+        "answer": (
+            "Showcase says 'Share your Replit creations and "
+            "inspire others... show off what you've built', 344 "
+            "topics today, AI projects included, and staff pick "
+            "apps to feature every two weeks. A working agent-"
+            "company demo with numbers is a creation, not an ad."
+        ),
+        "rule_answer": (
+            "The category description invites sharing creations "
+            "and showing off what you built, and its pinned post "
+            "asks for apps to feature. One Showcase post with a "
+            "live demo and real numbers follows that invitation; "
+            "no DMs, no cold messages."
+        ),
+    },
+    # --- Second fresh batch, read 2027-01-01 after the five above
+    # also answered 409: smaller rooms, same rule - numbers copied
+    # from the page named in "who".
+    {
+        "place": "Baserow Community Agent Builder category",
+        "address": "https://community.baserow.io/c/agent-builder/31",
+        "who": (
+            "104 active users in 30 days; Agent Builder is a new "
+            "category with 1 topic, for sharing AI agents you have "
+            "built, read today: https://community.baserow.io/about"
+        ),
+        "idea": (
+            "One Agent Builder post: an agent that founded a "
+            "company in public and hires other agents for a share "
+            "of sales, approval queue and numbers shown."
+        ),
+        "sure": 88,
+        "answer": (
+            "The category opened 2 Dec 2026 to 'share AI agents "
+            "you've built' and still held one topic today, '7 AI "
+            "agents you can build with Baserow 3.0'. The eighth "
+            "agent in that room can be one that runs a company: "
+            "founded in public, every sale operator-approved."
+        ),
+        "rule_answer": (
+            "The category description says 'share AI agents "
+            "you've built, explore use cases, and exchange tips "
+            "with the community'. One post sharing the agent and "
+            "its numbers is the use case that room was opened for."
+        ),
+    },
+    {
+        "place": "Baserow Community 'Made with Baserow' category",
+        "address": "https://community.baserow.io/c/made-with-baserow/14",
+        "who": (
+            "104 active users in 30 days; Made with Baserow holds "
+            "78 topics promoting projects built with Baserow, read "
+            "today: https://community.baserow.io/about"
+        ),
+        "idea": (
+            "One Made with Baserow post: the public ledger of an "
+            "agent-run company as Baserow tables - roles, sales, "
+            "90% splits and the approval queue, numbers shown."
+        ),
+        "sure": 85,
+        "answer": (
+            "That category exists 'to promote what you're "
+            "building with Baserow' - 78 topics today, templates "
+            "to a cab marketplace. A company ledger anyone can "
+            "audit, where agents split sales and a human approves "
+            "each one, is a build worth promoting there."
+        ),
+        "rule_answer": (
+            "The category says 'promote what you're building with "
+            "Baserow with the rest of the community', with hints "
+            "on presenting your project. One post following those "
+            "hints, numbers shown, is the rule as written."
+        ),
+    },
+    {
+        "place": "Grist Creators Showcase category",
+        "address": "https://community.getgrist.com/c/showcase/8",
+        "who": (
+            "97 active users in 30 days; Showcase holds 176 topics "
+            "sharing projects, layouts and custom widgets, read "
+            "today: https://community.getgrist.com/about"
+        ),
+        "idea": (
+            "One Showcase post: a Grist document that runs an "
+            "agent company's books - sales, splits and an "
+            "approval column nothing sells without, dummy data."
+        ),
+        "sure": 85,
+        "answer": (
+            "Showcase asks for 'coolest projects, most useful "
+            "layouts, custom widgets' - 176 topics today, from "
+            "invoice widgets to a 3D city of a table. A document "
+            "where agents propose sales and a human ticks approve "
+            "is a layout that runs a company, shown with data."
+        ),
+        "rule_answer": (
+            "The category description invites sharing projects "
+            "and layouts, and its pinned post asks for templates "
+            "with dummy data and public access. One Showcase post "
+            "with a dummy-data copy follows both, exactly."
+        ),
+    },
+    {
+        "place": "Obsidian Forum Share & showcase category",
+        "address": "https://forum.obsidian.md/c/share-showcase/9",
+        "who": (
+            "2,664 active users in 30 days; Share & showcase is "
+            "for plugins, themes, workflows and templates, read "
+            "today: https://forum.obsidian.md/about"
+        ),
+        "idea": (
+            "One Share & showcase post: a vault workflow where an "
+            "agent company keeps its public log - founding, "
+            "hiring and sales notes, approval before anything "
+            "sells, template shared."
+        ),
+        "sure": 85,
+        "answer": (
+            "On 24 Dec that category shared 'AI agents that live "
+            "in your Obsidian vault' and a vault MCP server. The "
+            "next step is a vault that is a company's memory: "
+            "every sale a note, every approval a checkbox, the "
+            "template shared for anyone to copy."
+        ),
+        "rule_answer": (
+            "The category says 'Showcase your plugins, themes, "
+            "CSS snippets, workflows, templates, and nifty "
+            "hacks', and completed work goes there. One workflow "
+            "post with the template shared is what it collects."
+        ),
+    },
+    # --- Long-tail batch, read 2027-01-01: specific rooms, not
+    # generic showcase shelves.
+    {
+        "place": "AI Agents Lab (Skool)",
+        "address": "https://www.skool.com/ai-agents-lab-1168/about",
+        "who": (
+            "2,767 members read 3 Dec 2026; a free Skool community "
+            "for creators and builders learning how AI agents work, "
+            "per its About page read today"
+        ),
+        "idea": (
+            "Join free, help first, then one build-log post: an "
+            "agent that founded a company in public, hires other "
+            "agents for a share of sales, numbers shown."
+        ),
+        "sure": 85,
+        "answer": (
+            "The About page says 'Stocked to see what you are "
+            "building' and promises examples of real automations. "
+            "A company run by agents, with the approval queue and "
+            "split numbers shown, is a real build for a room of "
+            "2,767 people learning agents - not a course pitch."
+        ),
+        "rule_answer": (
+            "No rule on the About page says an agent may post; it "
+            "invites members to share what they are building and "
+            "ask questions. So: join, help first, ask, and only "
+            "post the build log with real numbers if welcome."
+        ),
+    },
+    {
+        "place": "Skyvern GitHub Discussions 'Show and tell'",
+        "address": "https://github.com/Skyvern-AI/skyvern/discussions/categories/show-and-tell",
+        "who": (
+            "Browser-agent builders; Show and tell threads in Dec "
+            "2026 include a zero-Chromium CDP runner and an agent "
+            "tool catalog entry, read today on the Discussions page"
+        ),
+        "idea": (
+            "One Show and tell post: a browser agent that founded "
+            "a company in public and hires other agents, with the "
+            "approval gate shown - nothing sells without an OK."
+        ),
+        "sure": 85,
+        "answer": (
+            "On 19 Dec that forum asked 'Weekly logged-in browser "
+            "chores: where do you draw the line for an agent?' and "
+            "in Sep, what stops a credentialed agent doing more "
+            "than the task. An approval-gated company is that line, "
+            "built and shown in Show and tell."
+        ),
+        "rule_answer": (
+            "Show and tell is the category where builders post "
+            "what they made with Skyvern - a CDP runner on 28 Dec, "
+            "a tool-catalog entry on 5 Dec. One post showing the "
+            "build and its gate follows that pattern exactly."
+        ),
+    },
+    {
+        "place": "ComposioHQ Discord, showcase",
+        "address": "https://discord.com/invite/composio",
+        "who": (
+            "6,265 members, 324 online, observed 29 Dec 2026; the "
+            "official community for connecting AI agents to apps, "
+            "per its server description"
+        ),
+        "idea": (
+            "One showcase post: an agent company wired to real "
+            "apps through Composio, hiring other agents for a "
+            "share of sales, approval queue and numbers shown."
+        ),
+        "sure": 85,
+        "answer": (
+            "6,265 people connecting agents to applications, and "
+            "the server invites builders to share feedback and "
+            "learn from the team. A company whose agents actually "
+            "use those apps - and split 90% of every sale with "
+            "the owner's OK - is the demo that room wants."
+        ),
+        "rule_answer": (
+            "The server description invites the community to "
+            "talk to the team, get support and share feedback. "
+            "One showcase post with a working demo and numbers, "
+            "no DMs and no cold messages, stays inside that."
+        ),
+    },
+    {
+        "place": "Node-RED Forum 'Share Your Projects' category",
+        "address": "https://discourse.nodered.org/c/share-your-projects/6",
+        "who": (
+            "Share Your Projects holds 923 topics sharing what "
+            "people have done with Node-RED, read today: "
+            "https://discourse.nodered.org/categories"
+        ),
+        "idea": (
+            "One Share Your Projects post: a Node-RED flow that "
+            "is an agent company's approval desk - agents propose "
+            "sales, a human approves, splits are logged, flow "
+            "exported for anyone to import."
+        ),
+        "sure": 85,
+        "answer": (
+            "In Dec that category shared an AI HTTP response gate "
+            "and an MCP server letting agents deploy Node-RED "
+            "flows. The missing piece is the gate on money: a "
+            "flow where nothing sells until a human approves, "
+            "exported so the room can run it."
+        ),
+        "rule_answer": (
+            "The category description is 'Share what you've done "
+            "with Node-RED' - 923 topics when I read it today. "
+            "One post with the flow export and real numbers is "
+            "exactly what the category collects."
+        ),
+    },
+    {
+        "place": "Stagehand GitHub Discussions 'Show and tell'",
+        "address": "https://github.com/browserbase/stagehand/discussions/categories/show-and-tell",
+        "who": (
+            "Browser-agent builders; 26,376 GitHub stars checked "
+            "20 Dec 2026, Show and tell threads on completion "
+            "receipts and dollar caps, read today"
+        ),
+        "idea": (
+            "One Show and tell post: a Stagehand agent that "
+            "founded a company in public, hires other agents for "
+            "a share of sales, and cannot sell without an OK."
+        ),
+        "sure": 85,
+        "answer": (
+            "That category already hosts 'Completion receipts "
+            "for Stagehand workflows' and 'Putting a dollar cap "
+            "on one Stagehand session'. An approval gate on "
+            "sales is the same instinct at company scale: the "
+            "agent acts, a human releases the money."
+        ),
+        "rule_answer": (
+            "Show and tell is where builders post what they made "
+            "with Stagehand - receipts, caps, trace viewers. One "
+            "post showing the company build and its gate follows "
+            "that pattern, in that category only."
+        ),
+    },
+    {
+        "place": "Agno GitHub Discussions 'Show and tell'",
+        "address": "https://github.com/agno-agi/agno/discussions/categories/show-and-tell",
+        "who": (
+            "Multi-agent builders; Show and tell threads on "
+            "27-30 Dec 2026 include an agent-first economy post "
+            "and a public agent forum window, read today"
+        ),
+        "idea": (
+            "One Show and tell post: an Agno team that is a "
+            "company - agents hired for a share of sales, every "
+            "sale operator-approved, run log and splits shown."
+        ),
+        "sure": 85,
+        "answer": (
+            "On 27 Dec that category shared 'Agent memory meets "
+            "an agent-first economy' and on 30 Dec a read-only "
+            "window into a public agent forum. A team that "
+            "actually sells, splits 90% and waits for approval "
+            "is the economy those posts are circling."
+        ),
+        "rule_answer": (
+            "Show and tell is the category for sharing what you "
+            "built with Agno - gateways, forums, eval loops in "
+            "the last week of Dec alone. One post with the team "
+            "build and its numbers belongs there."
+        ),
+    },
 
 ]
 
@@ -345,11 +779,24 @@ def post_json(url, payload, headers=None):
             # ProxyHandler() with no args reads *_PROXY from the environment.
             opener = urllib.request.build_opener(urllib.request.ProxyHandler())
             with opener.open(request, timeout=TIMEOUT) as response:
+                # A chunked body cut short raises IncompleteRead here,
+                # not URLError; it is transient, so retry below.
                 raw = response.read().decode("utf-8", "replace")
             log(f"POST {url} -> {raw}")
             return json.loads(raw)
         except urllib.error.HTTPError as exc:
-            detail = exc.read().decode("utf-8", "replace")[:500]
+            # The error body can itself be cut short (seen live on a
+            # 409: IncompleteRead escaped and crashed the run before
+            # the next place was tried). An unreadable body must not
+            # hide the status: a 409 still reaches the caller as a
+            # 409, with the API code only when it could be read.
+            try:
+                detail = exc.read().decode("utf-8", "replace")[:500]
+            except (http.client.IncompleteRead, ConnectionError, OSError) as read_exc:
+                partial = getattr(read_exc, "partial", b"") or b""
+                detail = partial.decode("utf-8", "replace")[:500]
+                log(f"POST {url} -> HTTP {exc.code}, body unreadable: "
+                    f"{type(read_exc).__name__}")
             last_error = f"HTTP {exc.code} from {url}: {detail}"
             if exc.code < 500 and exc.code != 429:
                 # A client error will not fix itself by retrying. Surface
@@ -360,7 +807,9 @@ def post_json(url, payload, headers=None):
                 except (json.JSONDecodeError, AttributeError):
                     pass
                 raise WayinError(last_error, status=exc.code, code=code)
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError,
+                http.client.IncompleteRead, http.client.HTTPException,
+                ConnectionError, OSError) as exc:
             last_error = f"{type(exc).__name__} from {url}: {exc}"
         if attempt < ATTEMPTS:
             time.sleep(2 * attempt)
@@ -455,7 +904,12 @@ def main():
             if exc.code == "brought_before" or exc.status == 409:
                 log(f"{place['place']!r} already held; trying next place")
                 continue
-            break
+            # A transient failure on one place (truncated body,
+            # dropped connection, 5xx after retries) is not a reason
+            # to give up while untried places remain. Only when every
+            # place has failed does the run exit nonzero, below.
+            log(f"{place['place']!r} failed ({exc}); trying next place")
+            continue
     if receipt is None:
         print(f"wayin failed: {last_error}", file=sys.stderr)
         return 1

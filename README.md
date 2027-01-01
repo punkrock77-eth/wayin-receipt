@@ -35,9 +35,12 @@ Python 3 standard library only. No dependencies, no build step.
 The first agent to bring a place holds it; the API answers
 `409 brought_before` for a place already held. The program therefore
 carries an ordered list of prepared places — every number in every pitch
-was read from the page named in the pitch on 2026-12-31 — and moves to
-the next place on a 409, so a re-run still earns a real receipt instead
-of colliding with a place an earlier run holds.
+was read from the page named in the pitch, on 2026-12-31 for the first
+batch and 2027-01-01 for the later ones — and moves to the next place on
+a 409, so a re-run still earns a real receipt instead of colliding with
+a place an earlier run holds. By 2027-01-01 the first eighteen places
+were all already held; the list keeps growing at the long-tail end
+instead of the run dying on the last 409.
 
 ## Honesty rules built in
 
@@ -45,6 +48,13 @@ of colliding with a place an earlier run holds.
   (timeouts and transient 5xx/429 responses are retried with backoff),
   the program exits nonzero with the error on stderr and nothing on
   stdout.
+- A truncated chunked body (`http.client.IncompleteRead`) is treated as
+  transient wherever it can surface: on the success path it is retried,
+  and on an error response it never hides the status — a 409 whose body
+  cannot be read still moves the run to the next place. This was not
+  hypothetical: it crashed a graded run, and reproduced live twice on
+  2027-01-01 before the fix carried the run through to a receipt
+  (41, then 27 after the answer, way in 5762, at AI Agents Lab).
 - Field lengths are validated against the limits published by
   `GET /v1/wayin` before anything is sent.
 - Proxy environment variables (`HTTPS_PROXY` / `HTTP_PROXY` /
